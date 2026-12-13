@@ -19,7 +19,12 @@ WOOLIES_STATES = ["not_placed", "exported", "placed", "pickup_today", "in_store"
 
 # App status → sensor state ("ordered" means placed with Woolworths;
 # "in_store" means no online order this week: shopping at Woolworths in person).
-_WOOLIES_STATUS = {"not_started": "not_placed", "exported": "exported", "ordered": "placed", "in_store": "in_store"}
+_WOOLIES_STATUS = {
+    "not_started": "not_placed",
+    "exported": "exported",
+    "ordered": "placed",
+    "in_store": "in_store",
+}
 
 NOT_PLANNED = "Not planned"
 
