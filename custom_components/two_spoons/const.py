@@ -6,6 +6,8 @@ DOMAIN: Final = "two_spoons"
 
 # The HA API lives under this path on the Two Spoons site.
 API_PATH: Final = "/api/ha/v1"
+# The same API as a Supabase Edge Function: https://<project>.supabase.co/functions/v1/ha/v1
+SUPABASE_API_PATH: Final = "/functions/v1/ha/v1"
 
 CONF_API_TOKEN: Final = "api_token"
 CONF_POLL_MINUTES: Final = "poll_minutes"

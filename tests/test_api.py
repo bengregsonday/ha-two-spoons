@@ -18,6 +18,7 @@ from custom_components.two_spoons.api import (
     TwoSpoonsConnectionError,
     TwoSpoonsFirewallError,
     TwoSpoonsNoShoppingWeekError,
+    api_root,
     normalize_base_url,
 )
 
@@ -37,11 +38,27 @@ ITEM = "00000000-0000-4000-8000-000000000101"
         ("https://example.com/app/api/ha/v1", "https://example.com/app"),
         ("http://192.168.1.10:3000", "http://192.168.1.10:3000"),
         ("https://example.com/?x=1#y", "https://example.com"),
+        ("https://abc.supabase.co", "https://abc.supabase.co"),
+        ("https://abc.supabase.co/functions/v1/ha/v1/", "https://abc.supabase.co"),
+        ("https://abc.supabase.co/functions/v1/ha", "https://abc.supabase.co"),
     ],
 )
 def test_normalize_base_url(raw: str, expected: str) -> None:
     """The site address or the full API URL both give the site address."""
     assert normalize_base_url(raw) == expected
+
+
+@pytest.mark.parametrize(
+    ("base", "root"),
+    [
+        ("https://example.com", "https://example.com/api/ha/v1"),
+        ("https://example.com/app", "https://example.com/app/api/ha/v1"),
+        ("https://abc.supabase.co", "https://abc.supabase.co/functions/v1/ha/v1"),
+    ],
+)
+def test_api_root(base: str, root: str) -> None:
+    """The old web app and the Supabase function each get their own API path."""
+    assert api_root(base) == root
 
 
 @pytest.mark.parametrize("raw", ["", "example.com", "ftp://example.com", "https://"])

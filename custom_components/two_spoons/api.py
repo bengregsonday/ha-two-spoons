@@ -15,7 +15,7 @@ from typing import Any
 import aiohttp
 from yarl import URL
 
-from .const import API_PATH, REQUEST_TIMEOUT
+from .const import API_PATH, REQUEST_TIMEOUT, SUPABASE_API_PATH
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -167,19 +167,34 @@ class Status:
     woolies: WooliesOrder
 
 
+def _is_supabase(url: URL) -> bool:
+    return (url.host or "").endswith(".supabase.co")
+
+
 def normalize_base_url(raw: str) -> str:
     """Return the site's base URL from what the user typed.
 
     Accepts the site address or the full API URL, with or without a
-    trailing slash. Raises ValueError if it isn't an http(s) URL with a host.
+    trailing slash: the old web app (https://site/api/ha/v1) or the
+    Supabase project (https://<project>.supabase.co, optionally with
+    /functions/v1/ha[/v1]). Raises ValueError if it isn't an http(s) URL
+    with a host.
     """
     url = URL(raw.strip())
     if url.scheme not in ("http", "https") or not url.host:
         raise ValueError("not an http(s) URL")
     path = url.path.rstrip("/")
-    if path.endswith(API_PATH):
+    if _is_supabase(url):
+        path = ""
+    elif path.endswith(API_PATH):
         path = path[: -len(API_PATH)]
     return str(url.with_path(path or "/").with_query(None).with_fragment(None)).rstrip("/")
+
+
+def api_root(base_url: str) -> str:
+    """Where the API lives for a base URL from normalize_base_url."""
+    base = base_url.rstrip("/")
+    return base + (SUPABASE_API_PATH if _is_supabase(URL(base)) else API_PATH)
 
 
 def _parse_lists(body: Any) -> ShoppingLists:
@@ -281,14 +296,14 @@ def _parse_status(body: Any) -> Status:
 
 
 class TwoSpoonsClient:
-    """Talks to /api/ha/v1 with a bearer token."""
+    """Talks to the Two Spoons HA API (Supabase or the old web app) with a bearer token."""
 
     def __init__(
         self, session: aiohttp.ClientSession, base_url: str, token: str, user_agent: str
     ) -> None:
         """Store the connection details; nothing is sent yet."""
         self._session = session
-        self._api = base_url.rstrip("/") + API_PATH
+        self._api = api_root(base_url)
         self._token = token
         self._user_agent = user_agent
 

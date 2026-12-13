@@ -182,7 +182,8 @@
           "not_placed": "Not placed",
           "exported": "Exported",
           "placed": "Placed",
-          "pickup_today": "Pickup today"
+          "pickup_today": "Pickup today",
+          "in_store": "Shopping in store"
         },
         "state_attributes": {
           "order_date": {

@@ -64,7 +64,7 @@ which Ready Meals days it left.
 
 | Field | What to enter |
 |---|---|
-| URL | Your Two Spoons site, e.g. `https://example.com`. The full API address (`…/api/ha/v1`) works too. |
+| URL | Your Supabase project, e.g. `https://abcd1234.supabase.co` (or the old Two Spoons site, e.g. `https://example.com`). Full API addresses (`…/functions/v1/ha/v1`, `…/api/ha/v1`) work too. |
 | API token | Your household's Home Assistant token. |
 
 The integration checks both before saving. If the token is later rejected,

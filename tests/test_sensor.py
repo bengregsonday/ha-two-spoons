@@ -141,6 +141,7 @@ async def test_week_status_no_shopping_week(
         ("exported", "2030-01-05", "exported"),
         ("ordered", "2030-01-12", "placed"),  # collection another day
         ("ordered", "2030-01-05", "pickup_today"),  # collection is today (Perth)
+        ("in_store", "2030-01-05", "in_store"),  # shopping in person: never pickup_today
     ],
 )
 async def test_woolies_states(
@@ -203,7 +204,7 @@ async def test_woolies_attributes(
     state = hass.states.get(sensor_id(hass, mock_entry, "woolies_order"))
     assert state.attributes[ATTR_FRIENDLY_NAME] == "Two Spoons Woolies order"
     assert state.attributes["device_class"] == "enum"
-    assert state.attributes["options"] == ["not_placed", "exported", "placed", "pickup_today"]
+    assert state.attributes["options"] == ["not_placed", "exported", "placed", "pickup_today", "in_store"]
     assert {
         k: state.attributes[k]
         for k in ("order_date", "collection_date", "item_count", "items_remaining", "week_start")
@@ -242,12 +243,13 @@ async def test_state_names_translated(
     prefix = f"component.{DOMAIN}.entity.sensor"
     assert {
         s: t[f"{prefix}.woolies_order.state.{s}"]
-        for s in ("not_placed", "exported", "placed", "pickup_today")
+        for s in ("not_placed", "exported", "placed", "pickup_today", "in_store")
     } == {
         "not_placed": "Not placed",
         "exported": "Exported",
         "placed": "Placed",
         "pickup_today": "Pickup today",
+        "in_store": "Shopping in store",
     }
     assert {
         s: t[f"{prefix}.week_status.state.{s}"] for s in ("not_started", "partial", "planned")
