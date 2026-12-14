@@ -141,6 +141,7 @@ async def test_week_status_no_shopping_week(
         ("exported", "2030-01-05", "exported"),
         ("ordered", "2030-01-12", "placed"),  # collection another day
         ("ordered", "2030-01-05", "pickup_today"),  # collection is today (Perth)
+        ("in_store", "2030-01-05", "in_store"),  # shopping at Woolworths in person
     ],
 )
 async def test_woolies_states(

@@ -15,10 +15,16 @@ from .entity import TwoSpoonsEntity
 PARALLEL_UPDATES = 0
 
 WEEK_STATES = ["not_started", "partial", "planned"]
-WOOLIES_STATES = ["not_placed", "exported", "placed", "pickup_today"]
+WOOLIES_STATES = ["not_placed", "exported", "placed", "pickup_today", "in_store"]
 
 # App status → sensor state ("ordered" means placed with Woolworths).
-_WOOLIES_STATUS = {"not_started": "not_placed", "exported": "exported", "ordered": "placed"}
+# "in_store" means no online order this week: shopping at Woolworths in person.
+_WOOLIES_STATUS = {
+    "not_started": "not_placed",
+    "exported": "exported",
+    "ordered": "placed",
+    "in_store": "in_store",
+}
 
 NOT_PLANNED = "Not planned"
 
@@ -158,7 +164,7 @@ class WooliesOrderSensor(_TwoSpoonsSensor):
 
     @property
     def native_value(self) -> str | None:
-        """not_placed / exported / placed / pickup_today."""
+        """not_placed / exported / placed / pickup_today / in_store."""
         status = self.coordinator.data.status
         return None if status is None else woolies_state(status)
 
