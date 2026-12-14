@@ -204,7 +204,13 @@ async def test_woolies_attributes(
     state = hass.states.get(sensor_id(hass, mock_entry, "woolies_order"))
     assert state.attributes[ATTR_FRIENDLY_NAME] == "Two Spoons Woolies order"
     assert state.attributes["device_class"] == "enum"
-    assert state.attributes["options"] == ["not_placed", "exported", "placed", "pickup_today", "in_store"]
+    assert state.attributes["options"] == [
+        "not_placed",
+        "exported",
+        "placed",
+        "pickup_today",
+        "in_store",
+    ]
     assert {
         k: state.attributes[k]
         for k in ("order_date", "collection_date", "item_count", "items_remaining", "week_start")
