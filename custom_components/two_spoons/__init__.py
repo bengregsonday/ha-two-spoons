@@ -34,6 +34,7 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 SERVICE_REFRESH = "refresh"
 SERVICE_ADD_ITEM = "add_item"
+SERVICE_MARK_WOOLIES_ORDERED = "mark_woolies_ordered"
 
 ATTR_ITEM = "item"
 ATTR_STORE = "store"
@@ -49,7 +50,7 @@ ADD_ITEM_SCHEMA = vol.Schema(
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register two_spoons.refresh and two_spoons.add_item."""
+    """Register two_spoons.refresh, two_spoons.add_item and two_spoons.mark_woolies_ordered."""
 
     async def _refresh(call: ServiceCall) -> None:
         entries: list[TwoSpoonsConfigEntry] = hass.config_entries.async_loaded_entries(DOMAIN)
@@ -93,7 +94,25 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             "merged_into_summary": added.summary if added.merged else None,
         }
 
+    async def _mark_woolies_ordered(call: ServiceCall) -> None:
+        entry = _target_entry(hass, call.data.get(ATTR_CONFIG_ENTRY_ID))
+        coordinator = entry.runtime_data
+        try:
+            await coordinator.client.async_mark_woolies_ordered()
+        except TwoSpoonsError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="mark_woolies_failed"
+            ) from err
+        finally:
+            await coordinator.async_refresh()
+
     hass.services.async_register(DOMAIN, SERVICE_REFRESH, _refresh)
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_MARK_WOOLIES_ORDERED,
+        _mark_woolies_ordered,
+        schema=vol.Schema({vol.Optional(ATTR_CONFIG_ENTRY_ID): cv.string}),
+    )
     hass.services.async_register(
         DOMAIN,
         SERVICE_ADD_ITEM,

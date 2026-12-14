@@ -118,6 +118,9 @@
     },
     "add_item_rejected": {
       "message": "Two Spoons couldn't add that item ({code})"
+    },
+    "mark_woolies_failed": {
+      "message": "Two Spoons couldn't mark the Woolies order as placed"
     }
   },
   "services": {
@@ -137,6 +140,16 @@
           "name": "Store",
           "description": "A store code such as FP or WW. Leave empty to let Two Spoons choose."
         },
+        "config_entry_id": {
+          "name": "Two Spoons entry",
+          "description": "Only needed when more than one Two Spoons is set up."
+        }
+      }
+    },
+    "mark_woolies_ordered": {
+      "name": "Mark Woolies as ordered",
+      "description": "Marks this week's Woolies pickup order as placed, for example when the confirmation email arrives. Clears the Friday reminder in the app.",
+      "fields": {
         "config_entry_id": {
           "name": "Two Spoons entry",
           "description": "Only needed when more than one Two Spoons is set up."

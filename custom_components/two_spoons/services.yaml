@@ -14,3 +14,9 @@ add_item:
       selector:
         config_entry:
           integration: two_spoons
+mark_woolies_ordered:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: two_spoons

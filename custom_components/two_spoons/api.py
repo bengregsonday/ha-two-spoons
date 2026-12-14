@@ -373,6 +373,10 @@ class TwoSpoonsClient:
             payload["store"] = store_code
         return _parse_added(await self._request("POST", "/items", payload))
 
+    async def async_mark_woolies_ordered(self) -> None:
+        """POST /woolies: the shopping week's Woolies order is placed."""
+        await self._request("POST", "/woolies", {"status": "ordered"})
+
     async def async_update_item(self, item_id: str, *, completed: bool, text: str) -> None:
         """PATCH /items/:id. The API treats an unchanged text as no rename."""
         await self._request(
