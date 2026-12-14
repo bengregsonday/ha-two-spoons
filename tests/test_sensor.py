@@ -205,7 +205,11 @@ async def test_woolies_attributes(
     assert state.attributes[ATTR_FRIENDLY_NAME] == "Two Spoons Woolies order"
     assert state.attributes["device_class"] == "enum"
     assert state.attributes["options"] == [
-        "not_placed", "exported", "placed", "pickup_today", "in_store"
+        "not_placed",
+        "exported",
+        "placed",
+        "pickup_today",
+        "in_store",
     ]
     assert {
         k: state.attributes[k]
