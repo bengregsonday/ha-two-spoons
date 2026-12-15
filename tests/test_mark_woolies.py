@@ -30,7 +30,9 @@ async def test_marks_the_order_placed_then_refreshes(
 ) -> None:
     """One POST /woolies with status ordered, then the usual poll."""
     mock_lists(aioclient_mock, lists_json)
-    aioclient_mock.post(f"{API}/woolies", json={"weekId": "w", "woolworthsStatus": "ordered", "changed": True})
+    aioclient_mock.post(
+        f"{API}/woolies", json={"weekId": "w", "woolworthsStatus": "ordered", "changed": True}
+    )
     await hass.services.async_call(DOMAIN, "mark_woolies_ordered", {}, blocking=True)
     assert requests(aioclient_mock) == [("post", "/woolies", {"status": "ordered"}), *POLL]
 
